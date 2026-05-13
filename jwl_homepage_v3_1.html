@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jupiter Wagons Limited — Engineering India's Mobility Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ══════════════════════════════════════════════════
+   PALETTE — Light Steel Blue / Slate Sky system
+   NOT deep navy. Inspired by sky, steel, precision.
+   Base whites, steel blues, clean greys.
+══════════════════════════════════════════════════ */
+:root{
+  /* Steel Blue ramp */
+  --b900:#0e2340;   /* very deep – hero overlay only */
+  --b800:#1a3560;   /* dark blue – footer bg */
+  --b700:#1f4275;
+  --b600:#2454a4;   /* brand blue – nav, accents */
+  --b500:#3068c0;
+  --b400:#4a82d4;   /* mid blue */
+  --b300:#7aaee8;   /* light blue text */
+  --b200:#b8d3f4;   /* pale blue */
+  --b100:#ddeafa;   /* lightest blue tint */
+  --b050:#f0f7ff;   /* near white with blue cast */
+
+  /* Neutral / surface */
+  --white:#ffffff;
+  --g50:#f8fafc;
+  --g100:#f1f5f9;
+  --g200:#e2e8f0;
+  --g300:#cbd5e1;
+  --g400:#94a3b8;
+  --g500:#64748b;
+  --g600:#475569;
+  --g700:#334155;
+  --g800:#1e293b;
+
+  /* Accent */
+  --accent:#e05a1e;
+  --accent2:#f07030;
+  --green:#16a34a;
+  --greenl:#22c55e;
+  --red:#dc2626;
+
+  /* Typography */
+  --fd:'Bebas Neue',sans-serif;
+  --fb:'DM Sans',sans-serif;
+  --fm:'DM Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--g800);font-family:var(--fb);font-weight:400;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--b050)}
+::-webkit-scrollbar-thumb{background:var(--b400)}
+
+/* ── UTILS ── */
+.con{max-width:1320px;margin:0 auto;padding:0 48px}
+
+/* ── ANIMATIONS ── */
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes slideW{from{width:0}to{width:100%}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ══════════════ TICKER BAR ══════════════ */
+.tkr{background:var(--b800);border-bottom:1px solid var(--b700);padding:9px 0;overflow:hidden;position:relative;z-index:1001}
+.tki{display:inline-flex;animation:ticker 34s linear infinite;white-space:nowrap}
+.ti{font-family:var(--fm);font-size:11px;padding:0 48px;color:var(--b300);display:flex;align-items:center;gap:14px;letter-spacing:.05em}
+.up{color:var(--greenl)}.dn{color:#f87171}.sp{color:var(--b600);margin:0 3px}
+
+/* ══════════════ NAVIGATION ══════════════ */
+nav{position:fixed;top:35px;left:0;right:0;z-index:1000;transition:all .3s}
+nav.sc{top:0;background:rgba(26,53,96,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.12)}
+.ni{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 48px}
+.logo{display:flex;align-items:center;gap:14px}
+.lm{width:40px;height:40px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:20px;color:#fff;border-radius:2px;flex-shrink:0}
+.lt .a{font-family:var(--fd);font-size:18px;letter-spacing:.14em;color:#fff;display:block;line-height:1.1}
+.lt .b{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.5);letter-spacing:.16em;text-transform:uppercase;display:block}
+.nvl{display:flex}
+.nvl a{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:8px 14px;position:relative;transition:color .2s}
+.nvl a:hover,.nvl a.act{color:#fff}
+.nvl a::after{content:'';position:absolute;bottom:0;left:14px;right:14px;height:1.5px;background:var(--accent);transform:scaleX(0);transition:transform .22s;transform-origin:left}
+.nvl a:hover::after{transform:scaleX(1)}
+.nr{display:flex;align-items:center;gap:14px}
+.ns{font-family:var(--fm);font-size:11px;border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:3px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.7)}
+.ns .dot{width:6px;height:6px;background:var(--greenl);border-radius:50%;animation:pulse 2s infinite}
+.ns .pr{color:#fff;font-weight:500}.ns .ch{color:var(--greenl)}
+.btn-nav{background:var(--accent);color:#fff;padding:9px 20px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;transition:background .2s;white-space:nowrap}
+.btn-nav:hover{background:var(--accent2)}
+
+/* ══════════════════════════════════════════════════
+   HERO — CINEMATIC FULL-BLEED
+   Real Unsplash image + cinematic overlay layers
+══════════════════════════════════════════════════ */
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;display:flex;align-items:flex-end}
+
+/* Actual high-res industrial/railway image */
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{animation:zoomIn 8s ease-out forwards}
+
+/* Layered cinematic overlays */
+.hero-overlay-base{position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(14,35,64,.85) 0%,rgba(14,35,64,.5) 50%,rgba(14,35,64,.15) 100%)}
+.hero-overlay-bottom{position:absolute;bottom:0;left:0;right:0;height:45%;z-index:2;background:linear-gradient(to top,rgba(14,35,64,.9) 0%,transparent 100%)}
+.hero-overlay-vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 70% 50%,transparent 40%,rgba(10,20,50,.4) 100%)}
+
+/* Diagonal accent slash */
+.hero-slash{position:absolute;top:0;bottom:0;z-index:3;left:0;width:4px;background:linear-gradient(to bottom,transparent 10%,var(--accent) 35%,var(--accent) 65%,transparent 90%);opacity:.9}
+
+/* Content */
+.hero-con{position:relative;z-index:10;padding:0 48px 100px;max-width:1320px;width:100%;margin:0 auto}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px;animation:fadeUp .7s .15s both}
+.he-line{width:36px;height:1.5px;background:var(--accent)}
+.he-txt{font-family:var(--fm);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+h1.hhl{font-family:var(--fd);font-size:clamp(64px,9vw,128px);line-height:.9;letter-spacing:.025em;color:#fff;margin-bottom:28px;animation:fadeUp .8s .28s both;text-shadow:0 4px 40px rgba(0,0,0,.3)}
+h1.hhl em{color:var(--accent);font-style:normal;display:block}
+.hero-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,.82);max-width:520px;line-height:1.8;margin-bottom:44px;animation:fadeUp .8s .42s both;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.hero-ctas{display:flex;gap:14px;animation:fadeUp .8s .56s both}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:14px 30px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;transition:all .2s}
+.btn-p:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;padding:13px 28px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;border-radius:3px;backdrop-filter:blur(8px);transition:all .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6)}
+
+/* Scroll cue */
+.hero-scroll{position:absolute;right:52px;bottom:88px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.55;animation:fadeIn 1.2s 1.2s both}
+.hero-scroll span{font-family:var(--fm);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#fff;writing-mode:vertical-lr}
+.hero-sline{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.6),transparent)}
+
+/* Stats shelf */
+.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(26,53,96,.88);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12)}
+.hs-item{padding:22px 36px;border-right:1px solid rgba(255,255,255,.1);position:relative}
+.hs-item:last-child{border-right:none}
+.hs-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.hs-item:hover::after{transform:scaleX(1)}
+.hs-n{font-family:var(--fd);font-size:36px;color:#fff;letter-spacing:.04em;line-height:1}
+.hs-n em{color:var(--accent);font-style:normal;font-size:24px}
+.hs-l{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:4px}
+.hs-s{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.35);margin-top:3px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════════
+   PROD BANNER
+══════════════════════════════════════════════════ */
+.pb{background:var(--accent);overflow:hidden;padding:12px 0}
+.pbi{display:inline-flex;animation:ticker 24s linear infinite;white-space:nowrap}
+.pi2{font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.88);padding:0 48px;display:flex;align-items:center;gap:12px;letter-spacing:.08em}
+.pi2 strong{color:#fff;font-weight:700}
+
+/* ══════════════════════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════════════════════ */
+section{padding:100px 0}
+.ey{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.eyn{font-family:var(--fm);font-size:10px;color:var(--b400);letter-spacing:.12em}
+.eyl{width:22px;height:1.5px;background:var(--accent)}
+.eyt{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--g500)}
+.eyt-d{color:var(--b400)}
+.st{font-family:var(--fd);font-size:clamp(36px,4.5vw,58px);letter-spacing:.04em;line-height:1.05;color:var(--g800)}
+.st em{color:var(--accent);font-style:normal}
+.st-w{color:#fff}
+.sb2{font-size:15px;line-height:1.78;color:var(--g500);max-width:480px;margin-top:14px}
+.sb2-w{color:rgba(255,255,255,.75)}
+.da{width:40px;height:2px;background:var(--accent);margin:14px 0 22px;border-radius:1px}
+
+/* ══════════════════════════════════════════════════
+   BUSINESSES — Full-bleed image cards, Alstom-style
+══════════════════════════════════════════════════ */
+.biz{background:var(--g50);padding:100px 0}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px}
+.biz-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.biz-card:first-child{grid-column:1/3;aspect-ratio:16/9}
+.biz-img{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.biz-card:hover .biz-img{transform:scale(1.06)}
+.biz-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,30,65,.88) 0%,rgba(10,30,65,.3) 50%,transparent 100%);transition:opacity .3s}
+.biz-card:hover .biz-overlay{background:linear-gradient(to top,rgba(10,30,65,.94) 0%,rgba(10,30,65,.5) 60%,rgba(10,30,65,.1) 100%)}
+.biz-content{position:absolute;bottom:0;left:0;right:0;padding:28px 30px;z-index:2}
+.biz-tag{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.biz-tag::before{content:'';width:14px;height:1px;background:var(--accent)}
+.biz-t{font-family:var(--fd);font-size:22px;letter-spacing:.05em;color:#fff;margin-bottom:8px}
+.biz-card:first-child .biz-t{font-size:30px}
+.biz-d{font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.6;max-width:360px;opacity:0;transform:translateY(10px);transition:all .35s}
+.biz-card:hover .biz-d{opacity:1;transform:none}
+.biz-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-top:14px;opacity:0;transition:opacity .3s .05s}
+.biz-card:hover .biz-link{opacity:1}
+.biz-link-line{width:18px;height:1px;background:var(--accent);transition:width .3s}
+.biz-card:hover .biz-link-line{width:32px}
+
+/* ══════════════════════════════════════════════════
+   ABOUT / OVERVIEW — split layout with image
+══════════════════════════════════════════════════ */
+.about{background:var(--white);padding:100px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:560px}
+.about-img-wrap{position:relative;overflow:hidden}
+.about-img-wrap img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+.about-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--white) 100%)}
+.about-content{padding:64px 64px 64px 56px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--g200);margin-top:40px}
+.astat{background:var(--white);padding:20px 24px}
+.astat-n{font-family:var(--fd);font-size:36px;color:var(--b600);letter-spacing:.04em;line-height:1}
+.astat-n em{color:var(--accent);font-style:normal;font-size:26px}
+.astat-l{font-size:11.5px;color:var(--g500);margin-top:4px}
+
+/* ══════════════════════════════════════════════════
+   MANUFACTURING — light section with image strip
+══════════════════════════════════════════════════ */
+.mfg{background:var(--b050);padding:100px 0}
+.mfg-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.mfg-img-block{position:relative}
+.mfg-img-main{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative}
+.mfg-img-main img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .6s ease}
+.mfg-img-main:hover img{transform:scale(1.04)}
+.mfg-img-badge{position:absolute;bottom:-24px;right:-24px;background:var(--b600);color:#fff;padding:28px 32px;z-index:2}
+.mfg-img-badge .bn{font-family:var(--fd);font-size:40px;color:#fff;letter-spacing:.04em;line-height:1}
+.mfg-img-badge .bl{font-size:11px;color:rgba(255,255,255,.7);margin-top:4px}
+.mfg-tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--g200);margin-top:36px}
+.mt{background:var(--white);padding:22px 24px;border:1px solid var(--g200)}
+.mt .mn{font-family:var(--fd);font-size:32px;color:var(--accent);letter-spacing:.04em;line-height:1}
+.mt .ml{font-size:11.5px;color:var(--g500);margin-top:4px}
+.mfg-list{margin-top:32px}
+.mli{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--g200)}
+.mli:first-child{border-top:1px solid var(--g200)}
+.mli-n{font-family:var(--fm);font-size:10.5px;color:var(--accent);min-width:26px;padding-top:2px}
+.mli-t{font-size:14px;font-weight:600;color:var(--g800);margin-bottom:3px}
+.mli-d{font-size:13px;color:var(--g500);line-height:1.65}
+
+/* btn light */
+.btn-blue{display:inline-flex;align-items:center;gap:8px;background:var(--b600);color:#fff;padding:13px 28px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;transition:all .2s}
+.btn-blue:hover{background:var(--b500);transform:translateY(-1px)}
+.btn-ol{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--b600);padding:12px 26px;font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--b400);cursor:pointer;border-radius:3px;transition:all .2s}
+.btn-ol:hover{border-color:var(--b600);color:var(--b700)}
+
+/* ══════════════════════════════════════════════════
+   ESG — dark blue with image accent
+══════════════════════════════════════════════════ */
+.esg{background:var(--b800);padding:100px 0;position:relative;overflow:hidden}
+.esg-bg-img{position:absolute;inset:0;z-index:0;opacity:.12}
+.esg-bg-img img{object-fit:cover;width:100%;height:100%}
+.esg-inner{position:relative;z-index:1}
+.esg-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px}
+.esg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08)}
+.ec{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);padding:40px;border-top:2px solid transparent;transition:border-color .3s}
+.ec:hover{border-top-color:var(--accent)}
+.echip{font-family:var(--fm);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:2px;display:inline-block;margin-bottom:20px}
+.env{background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.2)}
+.soc{background:rgba(96,165,250,.1);color:#60a5fa;border:1px solid rgba(96,165,250,.2)}
+.gov{background:rgba(200,168,75,.1);color:#e4b94a;border:1px solid rgba(200,168,75,.2)}
+.em2{font-family:var(--fd);font-size:52px;color:#fff;line-height:1;margin-bottom:6px}
+.eml{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:18px}
+.ebar{height:2px;background:rgba(255,255,255,.1);margin-bottom:20px;border-radius:1px}
+.efill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+.edesc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.72;margin-bottom:20px}
+.elink{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:color .2s}
+.elink:hover{color:var(--accent)}.elink::before{content:'→'}
+.ebrsr{margin-top:48px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:30px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ebrsr strong{display:block;font-size:16px;font-weight:600;color:#fff;margin-bottom:5px}
+.ebrsr p{font-size:13px;color:rgba(255,255,255,.55)}
+.btn-w{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--b700);padding:12px 26px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;transition:all .2s;flex-shrink:0}
+.btn-w:hover{background:var(--b100)}
+
+/* ══════════════════════════════════════════════════
+   INVESTOR — clean white with subtle blue border
+══════════════════════════════════════════════════ */
+.inv{background:var(--white);padding:100px 0}
+.ibox{border:1px solid var(--g200);background:var(--white);box-shadow:0 4px 40px rgba(36,84,164,.08)}
+.ih{padding:48px 52px;border-bottom:1px solid var(--g200);display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.ih-t{font-family:var(--fd);font-size:36px;letter-spacing:.06em;color:var(--g800)}
+.ih-s{font-family:var(--fm);font-size:10.5px;color:var(--g400);margin-top:6px;letter-spacing:.1em}
+.is{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.is-b{font-family:var(--fm);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--g400)}
+.is-p{font-family:var(--fd);font-size:46px;color:var(--g800);letter-spacing:.03em;line-height:1}
+.is-c{display:flex;align-items:center;gap:10px}
+.is-cv{font-family:var(--fm);font-size:12px;color:var(--green);font-weight:500}
+.is-ct{width:80px;height:2px;background:var(--g200);border-radius:1px}
+.is-cf{width:64%;height:100%;background:var(--green);border-radius:1px}
+.idocs{display:grid;grid-template-columns:repeat(4,1fr)}
+.id{padding:28px 32px;border-right:1px solid var(--g200);border-top:1px solid var(--g200);cursor:pointer;transition:background .2s;position:relative}
+.id::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--b600);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.id:hover::before{transform:scaleX(1)}
+.id:last-child{border-right:none}
+.id:hover{background:var(--b050)}
+.id-ico{width:36px;height:36px;border:1px solid var(--g200);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:16px;background:var(--g100)}
+.id-t{font-size:13px;font-weight:600;color:var(--g800);margin-bottom:4px}
+.id-s{font-size:11.5px;color:var(--g500);line-height:1.55}
+.id-cta{font-family:var(--fm);font-size:9.5px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-top:14px;display:flex;align-items:center;gap:6px}
+.imetrics{display:grid;grid-template-columns:repeat(4,1fr)}
+.im{padding:28px 32px;border-right:1px solid var(--g200);border-top:1px solid var(--g200)}
+.im:last-child{border-right:none}
+.im-n{font-family:var(--fd);font-size:32px;color:var(--b700);letter-spacing:.04em}
+.im-l{font-size:11.5px;color:var(--g500);margin-top:4px}
+
+/* ══════════════════════════════════════════════════
+   INNOVATION — full-bleed split image cards
+══════════════════════════════════════════════════ */
+.inn{background:var(--g50);padding:100px 0}
+.inn-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px}
+.inc{position:relative;overflow:hidden;cursor:pointer;min-height:420px;display:flex;align-items:flex-end}
+.inc-img{position:absolute;inset:0;transition:transform .6s ease}
+.inc:hover .inc-img{transform:scale(1.05)}
+.inc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,60,.9) 0%,rgba(10,25,60,.4) 55%,transparent 100%);transition:opacity .3s}
+.inc:hover .inc-ov{background:linear-gradient(to top,rgba(10,25,60,.95) 0%,rgba(10,25,60,.6) 65%,rgba(10,25,60,.1) 100%)}
+.inc-con{position:relative;z-index:2;padding:36px 40px}
+.inc-tag{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.inc-dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+.inc-lbl{font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.inc-t{font-family:var(--fd);font-size:32px;letter-spacing:.05em;color:#fff;margin-bottom:12px;line-height:1.1}
+.inc-d{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.72;max-width:380px;margin-bottom:24px;opacity:0;transform:translateY(8px);transition:all .35s}
+.inc:hover .inc-d{opacity:1;transform:none}
+.inc-sp{display:flex;gap:32px;margin-bottom:24px;opacity:0;transition:opacity .3s .1s}
+.inc:hover .inc-sp{opacity:1}
+.inc-sn{font-family:var(--fd);font-size:26px;color:#fff}
+.inc-sl{font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.inc-cta{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:10px;transition:color .2s}
+.inc:hover .inc-cta{color:var(--accent)}
+.inc-line{width:20px;height:1px;background:currentColor;transition:width .3s}
+.inc:hover .inc-line{width:36px}
+
+/* ══════════════════════════════════════════════════
+   LEADERSHIP — white section, image-based cards
+══════════════════════════════════════════════════ */
+.lead{background:var(--white);padding:100px 0}
+.lead-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px}
+.lc{background:var(--g50);cursor:pointer;overflow:hidden;transition:transform .3s;border:1px solid var(--g200)}
+.lc:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(36,84,164,.12)}
+.lc-ph{width:100%;aspect-ratio:1;overflow:hidden;position:relative;background:var(--b100)}
+.lc-ph img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .5s}
+.lc:hover .lc-ph img{transform:scale(1.06)}
+.lc-phi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--b100),var(--b200))}
+.lc-phi span{font-family:var(--fd);font-size:40px;color:var(--b400);letter-spacing:.08em}
+.lc-body{padding:24px}
+.lc-n{font-size:15px;font-weight:600;color:var(--g800);margin-bottom:3px}
+.lc-r{font-family:var(--fm);font-size:10px;color:var(--b400);letter-spacing:.07em;margin-bottom:12px}
+.lc-b{font-size:12.5px;color:var(--g500);line-height:1.65;margin-bottom:14px}
+.lc-l{font-family:var(--fm);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--g400);display:flex;align-items:center;gap:6px;transition:color .2s}
+.lc:hover .lc-l{color:var(--accent)}
+/* vision card */
+.lc-vis{background:var(--b700)!important;border-color:var(--b600)!important}
+.lc-vis:hover{box-shadow:0 12px 36px rgba(36,84,164,.25)!important}
+.lc-vis-body{padding:28px;display:flex;flex-direction:column;height:100%;min-height:280px}
+.lc-vq{font-family:var(--fd);font-size:20px;letter-spacing:.04em;color:#fff;line-height:1.3;flex:1}
+.lc-va{font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:24px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+
+/* ══════════════════════════════════════════════════
+   NEWS — image-led cards on light blue tint
+══════════════════════════════════════════════════ */
+.news{background:var(--b050);padding:100px 0}
+.news-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.news-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+.nc{background:var(--white);cursor:pointer;overflow:hidden;transition:all .3s;border:1px solid var(--g200)}
+.nc:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(36,84,164,.1)}
+.nc-thumb{padding-top:60%;position:relative;overflow:hidden;background:var(--b100)}
+.nc-thumb img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .5s}
+.nc:hover .nc-thumb img{transform:scale(1.05)}
+.nc-thumb-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--b100),var(--b200))}
+.nc-thumb-fb span{font-family:var(--fm);font-size:10px;color:var(--b400);letter-spacing:.12em;text-transform:uppercase}
+.nc-body{padding:28px}
+.nc-cat{font-family:var(--fm);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.nc-cat::before{content:'';width:14px;height:1px;background:var(--accent)}
+.nc-t{font-size:15px;font-weight:600;color:var(--g800);line-height:1.5;margin-bottom:12px}
+.nc-dt{font-family:var(--fm);font-size:10px;color:var(--g400)}
+.nc-r{font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g400);display:flex;align-items:center;gap:6px;margin-top:16px;transition:color .2s}
+.nc:hover .nc-r{color:var(--accent)}
+
+/* ══════════════════════════════════════════════════
+   CAREERS — split with full-bleed image
+══════════════════════════════════════════════════ */
+.car{background:var(--white);padding:0}
+.car-grid{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.car-img{position:relative;overflow:hidden}
+.car-img img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%}
+.car-img-ov{position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--white) 100%)}
+.car-content{padding:80px 64px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+.car-hl{font-family:var(--fd);font-size:44px;letter-spacing:.04em;color:var(--g800);line-height:1.1;margin-bottom:18px}
+.car-hl em{color:var(--accent);font-style:normal}
+.car-p{font-size:14.5px;color:var(--g500);line-height:1.78;max-width:380px;margin-bottom:32px}
+.car-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--g200);margin-top:36px}
+.cs{background:var(--white);padding:22px 24px;border:1px solid transparent}
+.cs-n{font-family:var(--fd);font-size:38px;color:var(--b600);letter-spacing:.04em}
+.cs-n em{color:var(--accent);font-style:normal;font-size:26px}
+.cs-l{font-size:12px;color:var(--g500);margin-top:3px}
+.roles{display:flex;flex-direction:column;gap:1px;background:var(--g200);margin-top:16px}
+.role{background:var(--white);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background .18s}
+.role:hover{background:var(--b050)}
+.rd{font-size:13px;font-weight:500;color:var(--g800)}
+.rs{font-size:11px;color:var(--g400);margin-top:2px}
+.rc{font-family:var(--fm);font-size:11px;color:var(--accent);white-space:nowrap}
+
+/* ══════════════════════════════════════════════════
+   FOOTPRINT MAP — full-bleed image with overlay
+══════════════════════════════════════════════════ */
+.fp{background:var(--g800);padding:0;position:relative;overflow:hidden}
+.fp-bg{position:absolute;inset:0;z-index:0;opacity:.25}
+.fp-bg img{object-fit:cover;width:100%;height:100%}
+.fp-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(26,53,96,.97) 0%,rgba(26,53,96,.7) 60%,rgba(26,53,96,.4) 100%)}
+.fp-inner{position:relative;z-index:2;padding:100px 0}
+.fp-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.fp-map{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);min-height:380px;position:relative;display:flex;align-items:center;justify-content:center}
+.fp-map-label{text-align:center}
+.fp-map-label p{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.plist{display:flex;flex-direction:column;gap:1px}
+.pi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background .18s}
+.pi:hover{background:rgba(255,255,255,.1)}
+.pil{display:flex;align-items:center;gap:14px}
+.pdot{width:9px;height:9px;background:var(--accent);border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(224,90,30,.2)}
+.pn2{font-size:13.5px;font-weight:500;color:#fff}
+.ps{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
+.pp{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.4);text-align:right}
+
+/* ══════════════════════════════════════════════════
+   FOOTER — VISUAL STORYTELLING, Alstom-style
+   Full bleed image, rich overlay, 5-col nav
+══════════════════════════════════════════════════ */
+footer{position:relative;overflow:hidden;background:var(--b800)}
+.ft-img{position:absolute;inset:0;z-index:0;opacity:.18}
+.ft-img img{object-fit:cover;width:100%;height:100%}
+.ft-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,var(--b800) 40%,rgba(26,53,96,.88) 100%)}
+.ft-inner{position:relative;z-index:2}
+
+/* Top visual CTA strip */
+.ft-cta-strip{padding:64px 0 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-cta-content{max-width:1320px;margin:0 auto;padding:0 48px 60px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.ft-cta-hl{font-family:var(--fd);font-size:clamp(36px,4vw,54px);color:#fff;letter-spacing:.04em;line-height:1.05}
+.ft-cta-hl em{color:var(--accent);font-style:normal}
+.ft-cta-p{font-size:14px;color:rgba(255,255,255,.55);max-width:440px;line-height:1.7;margin-top:12px}
+.ft-cta-btns{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+
+/* Footer nav grid */
+.ft-nav{max-width:1320px;margin:0 auto;padding:56px 48px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ft-brand .fb-logo{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.ft-brand p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.78;max-width:250px;margin-bottom:22px}
+.sr{display:flex;gap:9px}
+.so{width:32px;height:32px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,.45);cursor:pointer;transition:all .2s;border-radius:2px;font-weight:600}
+.so:hover{border-color:var(--accent);color:var(--accent)}
+.fc3 h4{font-family:var(--fm);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px}
+.fc3 ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fc3 ul li a{font-size:13px;color:rgba(255,255,255,.45);transition:color .2s}
+.fc3 ul li a:hover{color:#fff}
+
+/* Footer certifications strip */
+.ft-certs{max-width:1320px;margin:0 auto;padding:28px 48px;display:flex;align-items:center;gap:32px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.fc-badge{display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:3px}
+.fc-badge-icon{font-size:18px}
+.fc-badge-text{font-family:var(--fm);font-size:9.5px;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase}
+.ft-certs-label{font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-right:8px}
+
+/* Footer bottom bar */
+.ft-bot{max-width:1320px;margin:0 auto;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ft-bot-c{font-size:12px;color:rgba(255,255,255,.3)}
+.ft-bot-c a{color:rgba(255,255,255,.4);margin-left:18px;transition:color .2s}
+.ft-bot-c a:hover{color:rgba(255,255,255,.75)}
+.ft-cin{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.28);letter-spacing:.07em}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .biz-grid{grid-template-columns:1fr 1fr}
+  .biz-card:first-child{grid-column:1/3}
+  .about-grid,.mfg-layout,.ft-cta-content,.ft-nav,.car-grid,.fp-layout{grid-template-columns:1fr}
+  .esg-top,.inn-grid,.lead-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .imetrics,.idocs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .con{padding:0 20px}
+  .biz-grid,.esg-grid,.inn-grid,.lead-grid,.news-grid{grid-template-columns:1fr}
+  .biz-card:first-child{grid-column:auto}
+  .imetrics,.idocs,.car-stats{grid-template-columns:1fr 1fr}
+  h1.hhl{font-size:54px}
+  section{padding:64px 0}
+  .hero-stats{display:none}
+  .ft-nav{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LIVE TICKER ══════════ -->
+<div class="tkr">
+  <div class="tki">
+    <div class="ti">NSE: JUPITERWAG <span class="up">▲ 1.42%</span><span class="sp">|</span>₹XXX.XX<span class="sp">|</span>Vol: X,XX,XXX</div>
+    <div class="ti">BSE: 543597 <span class="up">▲ 1.38%</span><span class="sp">|</span>Market Cap: ₹X,XXX Cr</div>
+    <div class="ti">52W High: ₹XXX.XX<span class="sp">|</span>52W Low: ₹XXX.XX<span class="sp">|</span>P/E: XX.X</div>
+    <div class="ti">FY2024 Revenue: ₹X,XXX Cr <span class="up">▲ XX%</span><span class="sp">|</span>Order Book: ₹X,XXX Cr</div>
+    <div class="ti">NSE: JUPITERWAG <span class="up">▲ 1.42%</span><span class="sp">|</span>₹XXX.XX<span class="sp">|</span>Vol: X,XX,XXX</div>
+    <div class="ti">BSE: 543597 <span class="up">▲ 1.38%</span><span class="sp">|</span>Market Cap: ₹X,XXX Cr</div>
+    <div class="ti">52W High: ₹XXX.XX<span class="sp">|</span>52W Low: ₹XXX.XX<span class="sp">|</span>P/E: XX.X</div>
+    <div class="ti">FY2024 Revenue: ₹X,XXX Cr <span class="up">▲ XX%</span><span class="sp">|</span>Order Book: ₹X,XXX Cr</div>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <div class="ni">
+    <div class="logo">
+      <div class="lm">JWL</div>
+      <div class="lt"><span class="a">JUPITER WAGONS</span><span class="b">Limited · NSE: JUPITERWAG</span></div>
+    </div>
+    <div class="nvl">
+      <a href="#" class="act">Home</a>
+      <a href="#">Our Businesses</a>
+      <a href="#">Mfg &amp; Tech</a>
+      <a href="#">About JWL</a>
+      <a href="#">ESG</a>
+      <a href="#">Investors</a>
+      <a href="#">Newsroom</a>
+    </div>
+    <div class="nr">
+      <div class="ns"><span class="dot"></span><span>NSE</span><span class="pr">₹XXX.XX</span><span class="ch">▲ 1.42%</span></div>
+      <button class="btn-nav">Investor Relations</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO — CINEMATIC FULL-BLEED
+     Unsplash industrial railway imagery
+══════════════════════════════════════════ -->
+<section class="hero">
+  <!-- Full-bleed image from Unsplash (railway/industrial) -->
+  <div class="hero-img">
+    <img 
+      src="https://images.unsplash.com/photo-1527684651001-731c474bbb5a?w=1920&q=85&auto=format&fit=crop"
+      alt="Industrial railway manufacturing facility"
+      loading="eager"
+    />
+  </div>
+  <div class="hero-overlay-base"></div>
+  <div class="hero-overlay-vignette"></div>
+  <div class="hero-overlay-bottom"></div>
+  <div class="hero-slash"></div>
+
+  <div class="hero-con">
+    <div class="hero-eyebrow">
+      <div class="he-line"></div>
+      <span class="he-txt">India's Diversified Mobility &amp; Engineering Leader</span>
+    </div>
+    <h1 class="hhl">
+      ENGINEERING<br>INDIA'S<br>
+      <em>MOBILITY FUTURE</em>
+    </h1>
+    <p class="hero-sub">From freight wagons to electric vehicles, battery energy storage to defence — Jupiter Wagons is building the industrial backbone of a nation in motion.</p>
+    <div class="hero-ctas">
+      <button class="btn-p">Explore Our Businesses →</button>
+      <button class="btn-ghost">Investor Relations</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-sline"></div>
+  </div>
+
+  <!-- Stats shelf at bottom of hero -->
+  <div class="hero-stats">
+    <div class="hs-item">
+      <div class="hs-n">5,000<em>+</em></div>
+      <div class="hs-l">Wagons Delivered</div>
+      <div class="hs-s">FY2024 · Railway</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-n">₹2,500<em>+Cr</em></div>
+      <div class="hs-l">Annual Revenue</div>
+      <div class="hs-s">Consolidated · FY2024</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-n">8</div>
+      <div class="hs-l">Manufacturing Plants</div>
+      <div class="hs-s">Pan-India footprint</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-n">5</div>
+      <div class="hs-l">Business Verticals</div>
+      <div class="hs-s">Rail · EV · Energy · Industrial · Defence</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROD BANNER -->
+<div class="pb">
+  <div class="pbi">
+    <div class="pi2"><span style="opacity:.5;font-size:9px;letter-spacing:.2em">LIVE PRODUCTION DATA</span></div>
+    <div class="pi2">Wagons Dispatched FY2024 <strong>X,XXX units</strong> ·</div>
+    <div class="pi2">Wheelset Output <strong>XX,XXX axles</strong> ·</div>
+    <div class="pi2">Plant Utilisation <strong>XX%</strong> ·</div>
+    <div class="pi2">Order Book <strong>₹X,XXX Cr</strong> ·</div>
+    <div class="pi2">JEM eLCV Orders <strong>X,XXX vehicles</strong> ·</div>
+    <div class="pi2">Wagons Dispatched FY2024 <strong>X,XXX units</strong> ·</div>
+    <div class="pi2">Wheelset Output <strong>XX,XXX axles</strong> ·</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BUSINESSES — Alstom-style image card grid
+══════════════════════════════════════════ -->
+<section class="biz">
+  <div class="con">
+    <div class="ey reveal"><span class="eyn">01</span><span class="eyl"></span><span class="eyt">Business Verticals</span></div>
+    <h2 class="st reveal d1">One Group. <em>Five Futures.</em></h2>
+    <p class="sb2 reveal d2">A diversified engineering enterprise spanning mobility, energy, infrastructure, and national security — unified by precision manufacturing at scale.</p>
+  </div>
+
+  <!-- Full-width image grid, no container padding -->
+  <div style="padding:0 48px;max-width:1320px;margin:0 auto">
+    <div class="biz-grid reveal d2">
+
+      <!-- HERO CARD: Railway — spans 2 columns -->
+      <div class="biz-card">
+        <div class="biz-img">
+          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=80&auto=format&fit=crop" alt="Railway freight wagons on track" loading="lazy"/>
+        </div>
+        <div class="biz-overlay"></div>
+        <div class="biz-content">
+          <div class="biz-tag">01 · Railway Division</div>
+          <div class="biz-t">Railway Division</div>
+          <div class="biz-d">India's foremost manufacturer of freight wagons, wheelsets, brake systems, and track infrastructure. The backbone of India's goods transport network — 5,000+ wagons delivered annually.</div>
+          <div class="biz-link"><span class="biz-link-line"></span>Explore Railway →</div>
+        </div>
+      </div>
+
+      <!-- JEM eLCV -->
+      <div class="biz-card">
+        <div class="biz-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80&auto=format&fit=crop" alt="Electric vehicle manufacturing" loading="lazy"/>
+        </div>
+        <div class="biz-overlay"></div>
+        <div class="biz-content">
+          <div class="biz-tag">02 · Mobility</div>
+          <div class="biz-t">JEM eLCV</div>
+          <div class="biz-d">India's indigenous electric light commercial vehicle platform for last-mile delivery and fleet electrification.</div>
+          <div class="biz-link"><span class="biz-link-line"></span>Explore eLCV →</div>
+        </div>
+      </div>
+
+      <!-- BESS -->
+      <div class="biz-card">
+        <div class="biz-img">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80&auto=format&fit=crop" alt="Battery energy storage systems solar" loading="lazy"/>
+        </div>
+        <div class="biz-overlay"></div>
+        <div class="biz-content">
+          <div class="biz-tag">03 · Energy</div>
+          <div class="biz-t">BESS / Energy Storage</div>
+          <div class="biz-d">Advanced battery storage systems for grid stabilisation and India's energy transition.</div>
+          <div class="biz-link"><span class="biz-link-line"></span>Explore BESS →</div>
+        </div>
+      </div>
+
+      <!-- ISO Containers -->
+      <div class="biz-card">
+        <div class="biz-img">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80&auto=format&fit=crop" alt="Shipping containers port logistics" loading="lazy"/>
+        </div>
+        <div class="biz-overlay"></div>
+        <div class="biz-content">
+          <div class="biz-tag">04 · Industrial</div>
+          <div class="biz-t">ISO Containers &amp; CV</div>
+          <div class="biz-d">Precision ISO containers and commercial vehicle load bodies for India's freight sector.</div>
+          <div class="biz-link"><span class="biz-link-line"></span>Explore Industrial →</div>
+        </div>
+      </div>
+
+      <!-- Defence -->
+      <div class="biz-card">
+        <div class="biz-img">
+          <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&q=80&auto=format&fit=crop" alt="Heavy industrial manufacturing precision engineering" loading="lazy"/>
+        </div>
+        <div class="biz-overlay"></div>
+        <div class="biz-content">
+          <div class="biz-tag">05 · Defence</div>
+          <div class="biz-t">Defence</div>
+          <div class="biz-d">Defence-grade vehicles and armoured solutions. Atmanirbhar Bharat with indigenous certified manufacturing.</div>
+          <div class="biz-link"><span class="biz-link-line"></span>Explore Defence →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ABOUT / OVERVIEW — visual split
+══════════════════════════════════════════ -->
+<section class="about">
+  <div class="con">
+    <div class="about-grid reveal">
+      <div class="about-img-wrap" style="min-height:480px">
+        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=900&q=80&auto=format&fit=crop" alt="Industrial manufacturing floor precision engineering" loading="lazy"/>
+      </div>
+      <div class="about-content">
+        <div class="ey"><span class="eyn">About JWL</span><span class="eyl"></span><span class="eyt">Corporate Overview</span></div>
+        <h2 class="st">From Railway<br><em>to the Future.</em></h2>
+        <div class="da"></div>
+        <p style="font-size:15px;color:var(--g500);line-height:1.8;margin-bottom:16px">Founded as a railway manufacturer, Jupiter Wagons Limited has transformed into India's most diversified mobility and engineering enterprise — spanning five verticals, eight plants, and a vision that extends well beyond the rail track.</p>
+        <p style="font-size:14px;color:var(--g400);line-height:1.75;margin-bottom:28px">Listed on NSE and BSE, JWL combines manufacturing precision with financial discipline to deliver long-term value across every stakeholder it serves.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn-blue">Our Story →</button>
+          <button class="btn-ol">Meet Leadership</button>
+        </div>
+        <div class="about-stats">
+          <div class="astat"><div class="astat-n">50<em>yr+</em></div><div class="astat-l">Legacy of Engineering</div></div>
+          <div class="astat"><div class="astat-n">5,000<em>+</em></div><div class="astat-l">Employees Nationwide</div></div>
+          <div class="astat"><div class="astat-n">NSE</div><div class="astat-l">Listed · JUPITERWAG</div></div>
+          <div class="astat"><div class="astat-n">8</div><div class="astat-l">Manufacturing Plants</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MANUFACTURING — image + capability grid
+══════════════════════════════════════════ -->
+<section class="mfg">
+  <div class="con">
+    <div class="mfg-layout">
+      <div class="reveal">
+        <div class="mfg-img-main">
+          <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=900&q=80&auto=format&fit=crop" alt="CNC machining precision manufacturing" loading="lazy"/>
+        </div>
+        <div class="mfg-img-badge">
+          <div class="bn">ISO</div>
+          <div class="bl">9001:2015 Certified</div>
+        </div>
+        <div style="margin-top:52px">
+          <div class="mfg-tiles">
+            <div class="mt"><div class="mn">8</div><div class="ml">Manufacturing Plants</div></div>
+            <div class="mt"><div class="mn">3</div><div class="ml">R&amp;D Centres</div></div>
+            <div class="mt"><div class="mn">RDSO</div><div class="ml">Approved Supplier</div></div>
+            <div class="mt"><div class="mn">JV</div><div class="ml">Global Partners</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ey reveal"><span class="eyn">02</span><span class="eyl"></span><span class="eyt eyt-d">Manufacturing &amp; Technology</span></div>
+        <h2 class="st reveal d1">Precision.<br><em>At Scale.</em></h2>
+        <div class="da"></div>
+        <div class="mfg-list reveal d2">
+          <div class="mli"><span class="mli-n">01</span><div><div class="mli-t">Plants &amp; Facilities</div><div class="mli-d">8 state-of-the-art facilities with CNC machining, robotic welding, and precision assembly across India.</div></div></div>
+          <div class="mli"><span class="mli-n">02</span><div><div class="mli-t">R&amp;D &amp; Innovation</div><div class="mli-d">Dedicated research driving next-gen development in EV drivetrains, energy storage, and lightweighting.</div></div></div>
+          <div class="mli"><span class="mli-n">03</span><div><div class="mli-t">Strategic Joint Ventures</div><div class="mli-d">Technology partnerships with global industrial leaders for knowledge transfer and capability building.</div></div></div>
+          <div class="mli"><span class="mli-n">04</span><div><div class="mli-t">Quality &amp; Certifications</div><div class="mli-d">RDSO-approved. ISO 9001/14001/45001 certified. Every product tested to exceed specification.</div></div></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" class="reveal d3">
+          <button class="btn-blue">View All Capabilities →</button>
+          <button class="btn-ol">Plants &amp; Facilities</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ESG — dark section with image bg
+══════════════════════════════════════════ -->
+<section class="esg">
+  <div class="esg-bg-img">
+    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1600&q=70&auto=format&fit=crop" alt="Solar energy renewable sustainable" loading="lazy"/>
+  </div>
+  <div class="esg-inner con">
+    <div class="esg-top">
+      <div>
+        <div class="ey reveal"><span class="eyn">03</span><span class="eyl"></span><span class="eyt-d eyt">Sustainability &amp; ESG</span></div>
+        <h2 class="st st-w reveal d1">Responsible<br><em>by Design.</em></h2>
+      </div>
+      <div class="reveal d2"><p class="sb2 sb2-w" style="max-width:100%">JWL's ESG framework integrates environmental stewardship, social responsibility, and governance excellence into every layer of operations. BRSR reports published annually in full SEBI compliance.</p></div>
+    </div>
+    <div class="esg-grid reveal">
+      <div class="ec"><div class="echip env">Environmental</div><div class="em2">72%</div><div class="eml">Renewable energy target by 2030</div><div class="ebar"><div class="efill" data-w="72" style="width:0%"></div></div><div class="edesc">Carbon footprint reduction across all 8 plants. Water recycling, waste reduction, and energy efficiency in active deployment.</div><a href="#" class="elink">BRSR Environmental Report</a></div>
+      <div class="ec"><div class="echip soc">Social (CSR)</div><div class="em2">₹XX Cr</div><div class="eml">CSR spend committed FY2024</div><div class="ebar"><div class="efill" data-w="58" style="width:0%"></div></div><div class="edesc">Skill development, community health, and education initiatives across manufacturing zones — empowering 50,000+ lives.</div><a href="#" class="elink">CSR Impact Report</a></div>
+      <div class="ec"><div class="echip gov">Governance</div><div class="em2">100%</div><div class="eml">Board independence compliance</div><div class="ebar"><div class="efill" data-w="100" style="width:0%"></div></div><div class="edesc">Full SEBI Listing Obligations compliance. Independent Board, Audit Committee, and NRC at highest governance standards.</div><a href="#" class="elink">Corporate Governance</a></div>
+    </div>
+    <div class="ebrsr reveal d1">
+      <div><strong>BRSR Report FY2024 — Now Available</strong><p>Business Responsibility &amp; Sustainability Report filed with SEBI. Download the complete report or view ESG ratings.</p></div>
+      <button class="btn-w">Download BRSR →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     INVESTOR — white clean module
+══════════════════════════════════════════ -->
+<section class="inv">
+  <div class="con">
+    <div class="ey reveal" style="margin-bottom:28px"><span class="eyn">04</span><span class="eyl"></span><span class="eyt">Investor Relations Centre</span></div>
+    <div class="ibox reveal">
+      <div class="ih">
+        <div><div class="ih-t">Jupiter Wagons Limited</div><div class="ih-s">NSE: JUPITERWAG · BSE: 543597 · LISTED SINCE 2022</div></div>
+        <div class="is"><div class="is-b">NSE Price (Live)</div><div class="is-p">₹XXX.XX</div><div class="is-c"><span class="is-cv">▲ +X.XX (X.XX%)</span><div class="is-ct"><div class="is-cf"></div></div></div></div>
+      </div>
+      <div class="idocs">
+        <div class="id"><div class="id-ico">📄</div><div class="id-t">Annual Report FY2024</div><div class="id-s">Complete annual report with financials, strategy &amp; governance</div><div class="id-cta">→ Download PDF</div></div>
+        <div class="id"><div class="id-ico">📊</div><div class="id-t">Q4 FY2024 Results</div><div class="id-s">Quarterly earnings, board commentary &amp; analyst presentation</div><div class="id-cta">→ View Results</div></div>
+        <div class="id"><div class="id-ico">📋</div><div class="id-t">Regulatory Disclosures</div><div class="id-s">All NSE/BSE filings, shareholding &amp; board announcements</div><div class="id-cta">→ BSE/NSE Filings</div></div>
+        <div class="id"><div class="id-ico">👤</div><div class="id-t">Investor Contact</div><div class="id-s">Reach our IR team for institutional and retail enquiries</div><div class="id-cta">→ Contact IR Team</div></div>
+      </div>
+      <div class="imetrics">
+        <div class="im"><div class="im-n">₹X,XXX Cr</div><div class="im-l">Market Capitalisation</div></div>
+        <div class="im"><div class="im-n">₹XXX Cr</div><div class="im-l">EBITDA FY2024</div></div>
+        <div class="im"><div class="im-n">XX%</div><div class="im-l">Revenue Growth YoY</div></div>
+        <div class="im"><div class="im-n">₹X,XXX Cr</div><div class="im-l">Order Book</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     INNOVATION — full-bleed image cards
+══════════════════════════════════════════ -->
+<section class="inn">
+  <div class="con">
+    <div class="ey reveal"><span class="eyn">05</span><span class="eyl"></span><span class="eyt">Innovation &amp; Future Mobility</span></div>
+    <h2 class="st reveal d1" style="margin-bottom:0">Engineering <em>Tomorrow.</em></h2>
+  </div>
+  <div style="padding:48px 48px 0;max-width:1320px;margin:0 auto">
+    <div class="inn-grid reveal d2">
+      <div class="inc">
+        <div class="inc-img">
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&q=80&auto=format&fit=crop" alt="Electric vehicle charging technology" loading="lazy"/>
+        </div>
+        <div class="inc-ov"></div>
+        <div class="inc-con">
+          <div class="inc-tag"><div class="inc-dot"></div><span class="inc-lbl">Electric Mobility</span></div>
+          <div class="inc-t">JEM eLCV Platform</div>
+          <div class="inc-d">India's most capable electric LCV, purpose-engineered for last-mile delivery, fleet operators, and urban logistics. Built from scratch — not converted.</div>
+          <div class="inc-sp">
+            <div><div class="inc-sn">200+</div><div class="inc-sl">km range</div></div>
+            <div><div class="inc-sn">1T</div><div class="inc-sl">payload</div></div>
+            <div><div class="inc-sn">8hr</div><div class="inc-sl">charge</div></div>
+          </div>
+          <div class="inc-cta"><div class="inc-line"></div>Explore JEM eLCV Platform</div>
+        </div>
+      </div>
+      <div class="inc">
+        <div class="inc-img">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=80&auto=format&fit=crop" alt="Battery energy storage solar farm" loading="lazy"/>
+        </div>
+        <div class="inc-ov"></div>
+        <div class="inc-con">
+          <div class="inc-tag"><div class="inc-dot"></div><span class="inc-lbl">Energy Storage</span></div>
+          <div class="inc-t">BESS — Battery Energy Storage</div>
+          <div class="inc-d">Grid-scale and industrial battery storage engineered for reliability, safety, and lifecycle performance — powering India's renewable energy transition.</div>
+          <div class="inc-sp">
+            <div><div class="inc-sn">MW+</div><div class="inc-sl">capacity</div></div>
+            <div><div class="inc-sn">96%</div><div class="inc-sl">efficiency</div></div>
+            <div><div class="inc-sn">15yr</div><div class="inc-sl">design life</div></div>
+          </div>
+          <div class="inc-cta"><div class="inc-line"></div>Explore BESS Solutions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     LEADERSHIP — white, image cards
+══════════════════════════════════════════ -->
+<section class="lead">
+  <div class="con">
+    <div class="ey reveal"><span class="eyn">06</span><span class="eyl"></span><span class="eyt">Leadership &amp; Vision</span></div>
+    <h2 class="st reveal d1" style="margin-bottom:48px">Guided by <em>Purpose.</em></h2>
+    <div class="lead-grid reveal d2">
+      <div class="lc">
+        <div class="lc-ph"><div class="lc-phi"><span>MD</span></div></div>
+        <div class="lc-body"><div class="lc-n">Managing Director</div><div class="lc-r">MD &amp; CEO · JWL Group</div><div class="lc-b">Leading JWL's transformation from railway specialist into a diversified multi-vertical engineering enterprise with a vision for global relevance.</div><div class="lc-l">Read full profile →</div></div>
+      </div>
+      <div class="lc">
+        <div class="lc-ph"><div class="lc-phi"><span>CFO</span></div></div>
+        <div class="lc-body"><div class="lc-n">Chief Financial Officer</div><div class="lc-r">CFO · JWL Group</div><div class="lc-b">Stewarding financial strategy, capital allocation, and investor relations as JWL scales its diversified operations across India.</div><div class="lc-l">Read full profile →</div></div>
+      </div>
+      <div class="lc">
+        <div class="lc-ph"><div class="lc-phi"><span>COO</span></div></div>
+        <div class="lc-body"><div class="lc-n">Chief Operating Officer</div><div class="lc-r">COO · Manufacturing &amp; Ops</div><div class="lc-b">Driving manufacturing excellence and quality systems across all 8 JWL facilities with relentless focus on efficiency and precision.</div><div class="lc-l">Read full profile →</div></div>
+      </div>
+      <div class="lc lc-vis">
+        <div class="lc-ph" style="background:var(--b600)">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80&auto=format&fit=crop" alt="Industrial plant aerial view" style="object-fit:cover;width:100%;height:100%;position:absolute;inset:0;opacity:.4" loading="lazy"/>
+          </div>
+        </div>
+        <div class="lc-vis-body"><div class="lc-vq">"We are not just building products. We are building the physical infrastructure of a nation's ambition."</div><div class="lc-va">Jupiter Wagons Group · Corporate Vision 2030</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px" class="reveal d3">
+      <button class="btn-ol">View Full Leadership Team →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NEWS — image cards on light blue tint
+══════════════════════════════════════════ -->
+<section class="news">
+  <div class="con">
+    <div class="news-row">
+      <div>
+        <div class="ey reveal"><span class="eyn">07</span><span class="eyl"></span><span class="eyt">Newsroom &amp; Media</span></div>
+        <h2 class="st reveal d1">Latest <em>from JWL.</em></h2>
+      </div>
+      <button class="btn-ol reveal d2">View All News →</button>
+    </div>
+    <div class="news-grid reveal d2">
+      <div class="nc">
+        <div class="nc-thumb">
+          <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&q=80&auto=format&fit=crop" alt="Railway freight wagons" loading="lazy"/>
+        </div>
+        <div class="nc-body"><div class="nc-cat">Press Release</div><div class="nc-t">JWL secures ₹XXX Cr order for freight wagons from Indian Railways — largest single order in company history</div><div class="nc-dt">June 2025</div><div class="nc-r">Read full release →</div></div>
+      </div>
+      <div class="nc">
+        <div class="nc-thumb">
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80&auto=format&fit=crop" alt="Electric vehicle delivery" loading="lazy"/>
+        </div>
+        <div class="nc-body"><div class="nc-cat">Product Launch</div><div class="nc-t">JEM eLCV Phase 2 deliveries commence — first 500 vehicles dispatched to fleet operators across India</div><div class="nc-dt">May 2025</div><div class="nc-r">Read announcement →</div></div>
+      </div>
+      <div class="nc">
+        <div class="nc-thumb">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80&auto=format&fit=crop" alt="Financial results stock market" loading="lazy"/>
+        </div>
+        <div class="nc-body"><div class="nc-cat">Investor Update</div><div class="nc-t">Q4 FY2024 Results: Revenue grows XX% YoY, EBITDA margin expands to XX% — management commentary</div><div class="nc-dt">April 2025</div><div class="nc-r">View results →</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CAREERS — full-bleed image split
+══════════════════════════════════════════ -->
+<section class="car">
+  <div class="car-grid">
+    <div class="car-img">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80&auto=format&fit=crop" alt="Engineer working in manufacturing facility" loading="lazy"/>
+      <div class="car-img-ov"></div>
+    </div>
+    <div class="car-content reveal">
+      <div class="ey" style="margin-bottom:14px"><span class="eyn">08</span><span class="eyl"></span><span class="eyt">Careers &amp; Culture</span></div>
+      <div class="car-hl">Build India's<br><em>Mobility Future</em><br>With Us.</div>
+      <p class="car-p">JWL is looking for engineers, technologists, finance professionals, and operators who want to build something that matters — at industrial scale, for a generation.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn-blue">View Open Positions →</button>
+        <button class="btn-ol">Life at JWL</button>
+      </div>
+      <div class="car-stats">
+        <div class="cs"><div class="cs-n">5,000<em>+</em></div><div class="cs-l">Employees</div></div>
+        <div class="cs"><div class="cs-n">200<em>+</em></div><div class="cs-l">Open roles</div></div>
+        <div class="cs"><div class="cs-n">8</div><div class="cs-l">Locations</div></div>
+        <div class="cs"><div class="cs-n">5</div><div class="cs-l">Verticals</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTPRINT — image bg map section
+══════════════════════════════════════════ -->
+<section class="fp">
+  <div class="fp-bg">
+    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=70&auto=format&fit=crop" alt="Aerial view industrial plant" loading="lazy"/>
+  </div>
+  <div class="fp-overlay"></div>
+  <div class="fp-inner">
+    <div class="con">
+      <div class="ey reveal"><span class="eyn">09</span><span class="eyl"></span><span class="eyt eyt-d">Manufacturing Footprint</span></div>
+      <h2 class="st st-w reveal d1" style="margin-bottom:12px">Built Across <em>India.</em></h2>
+      <p class="sb2 sb2-w reveal d2" style="margin-bottom:52px;max-width:520px">8 precision manufacturing facilities across India's industrial belt — from Kolkata to Pune, Jabalpur to Chennai, each engineered for its vertical's demands.</p>
+      <div class="fp-layout">
+        <div class="reveal d1">
+          <div class="plist">
+            <div class="pi"><div class="pil"><div class="pdot"></div><div><div class="pn2">Kolkata Plant</div><div class="ps">West Bengal · HQ Facility</div></div></div><div class="pp">Freight Wagons · Wheelsets</div></div>
+            <div class="pi"><div class="pil"><div class="pdot"></div><div><div class="pn2">Jabalpur Facility</div><div class="ps">Madhya Pradesh</div></div></div><div class="pp">Wagons · Brakes · Track</div></div>
+            <div class="pi"><div class="pil"><div class="pdot"></div><div><div class="pn2">Pune Hub</div><div class="ps">Maharashtra</div></div></div><div class="pp">JEM eLCV · CV Bodies</div></div>
+            <div class="pi"><div class="pil"><div class="pdot" style="background:rgba(255,255,255,.3)"></div><div><div class="pn2">+ 5 More Facilities</div><div class="ps">Gujarat · Rajasthan · Tamil Nadu · Others</div></div></div><div class="pp" style="color:var(--accent)">View All Plants →</div></div>
+          </div>
+        </div>
+        <div class="fp-map reveal d2">
+          <div class="fp-map-label">
+            <div style="font-size:36px">🗺️</div>
+            <p>Interactive India Map</p>
+            <p style="font-size:9px;opacity:.4;margin-top:4px">Plant markers · Hover for details</p>
+          </div>
+          <div style="position:absolute;top:34%;left:56%;width:12px;height:12px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 6px rgba(224,90,30,.2)"></div>
+          <div style="position:absolute;top:44%;left:42%;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 4px rgba(224,90,30,.15)"></div>
+          <div style="position:absolute;top:62%;left:38%;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px rgba(224,90,30,.12)"></div>
+          <div style="position:absolute;top:42%;left:63%;width:8px;height:8px;background:rgba(255,255,255,.4);border-radius:50%"></div>
+          <div style="position:absolute;top:73%;left:51%;width:8px;height:8px;background:rgba(255,255,255,.4);border-radius:50%"></div>
+          <div style="position:absolute;top:75%;left:44%;width:7px;height:7px;background:rgba(255,255,255,.3);border-radius:50%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER — ALSTOM-STYLE VISUAL STORYTELLING
+     Full-bleed bg image + CTA strip + nav grid + certs
+══════════════════════════════════════════ -->
+<footer>
+  <!-- Background image layer -->
+  <div class="ft-img">
+    <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1920&q=70&auto=format&fit=crop" alt="Industrial manufacturing dark background" loading="lazy"/>
+  </div>
+  <div class="ft-overlay"></div>
+
+  <div class="ft-inner">
+    <!-- CTA STRIP — Alstom-style footer hero -->
+    <div class="ft-cta-strip">
+      <div class="ft-cta-content reveal">
+        <div>
+          <div class="ey" style="margin-bottom:12px"><span class="eyl" style="background:rgba(255,255,255,.4)"></span><span class="eyt" style="color:rgba(255,255,255,.4)">Partner with JWL</span></div>
+          <div class="ft-cta-hl">Ready to Build<br><em>India's Future?</em></div>
+          <p class="ft-cta-p">Whether you're an investor, enterprise buyer, or future team member — Jupiter Wagons is building at scale across five verticals. Join the journey.</p>
+        </div>
+        <div class="ft-cta-btns">
+          <button class="btn-p" style="width:220px;justify-content:center">Get in Touch →</button>
+          <button class="btn-ghost" style="width:220px;justify-content:center">Investor Relations</button>
+          <button class="btn-ghost" style="width:220px;justify-content:center">View Open Roles</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV GRID -->
+    <div class="ft-nav">
+      <div class="ft-brand">
+        <div class="fb-logo">
+          <div class="lm">JWL</div>
+          <div class="lt"><span class="a">JUPITER WAGONS</span><span class="b">Limited</span></div>
+        </div>
+        <p class="ft-brand p">India's diversified mobility and engineering enterprise — building the infrastructure of a nation in motion from freight wagons to EVs, energy storage to defence.</p>
+        <div class="sr">
+          <div class="so">in</div><div class="so">tw</div><div class="so">yt</div><div class="so">fb</div>
+        </div>
+      </div>
+      <div class="fc3"><h4>Our Businesses</h4><ul><li><a href="#">Railway Division</a></li><li><a href="#">JEM eLCV</a></li><li><a href="#">BESS / Energy</a></li><li><a href="#">ISO Containers</a></li><li><a href="#">CV Load Bodies</a></li><li><a href="#">Defence</a></li></ul></div>
+      <div class="fc3"><h4>Investors</h4><ul><li><a href="#">Stock Information</a></li><li><a href="#">Annual Reports</a></li><li><a href="#">Financial Results</a></li><li><a href="#">Disclosures</a></li><li><a href="#">Governance</a></li><li><a href="#">IR Contact</a></li></ul></div>
+      <div class="fc3"><h4>Company</h4><ul><li><a href="#">About JWL</a></li><li><a href="#">Leadership</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div class="fc3"><h4>Manufacturing</h4><ul><li><a href="#">Plants &amp; Facilities</a></li><li><a href="#">Capabilities</a></li><li><a href="#">R&amp;D</a></li><li><a href="#">Quality &amp; Certs</a></li><li><a href="#">Joint Ventures</a></li><li><a href="#">Production Data</a></li></ul></div>
+    </div>
+
+    <!-- CERTIFICATIONS STRIP -->
+    <div class="ft-certs">
+      <span class="ft-certs-label">Certifications &amp; Memberships</span>
+      <div class="fc-badge"><span class="fc-badge-icon">🏆</span><span class="fc-badge-text">RDSO Approved</span></div>
+      <div class="fc-badge"><span class="fc-badge-icon">✅</span><span class="fc-badge-text">ISO 9001:2015</span></div>
+      <div class="fc-badge"><span class="fc-badge-icon">🌿</span><span class="fc-badge-text">ISO 14001</span></div>
+      <div class="fc-badge"><span class="fc-badge-icon">🛡️</span><span class="fc-badge-text">ISO 45001</span></div>
+      <div class="fc-badge"><span class="fc-badge-icon">📋</span><span class="fc-badge-text">SEBI Listed</span></div>
+      <div class="fc-badge"><span class="fc-badge-icon">🇮🇳</span><span class="fc-badge-text">Make in India</span></div>
+      <div class="fc-badge"><span class="fc-badge-icon">🏗️</span><span class="fc-badge-text">Atmanirbhar Bharat</span></div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="ft-bot">
+      <div class="ft-bot-c">
+        © 2025 Jupiter Wagons Limited. All rights reserved.
+        <a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Accessibility</a><a href="#">Cookies</a>
+      </div>
+      <div class="ft-cin">CIN: L27320WB1975PLC030010 · NSE: JUPITERWAG · BSE: 543597</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sticky nav */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>82),{passive:true});
+
+/* Reveal on scroll */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -24px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ESG bar animations */
+const eo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.efill').forEach(b=>setTimeout(()=>{b.style.width=b.dataset.w+'%'},400));
+      eo.unobserve(e.target);
+    }
+  });
+},{threshold:.25});
+document.querySelectorAll('.ec').forEach(c=>eo.observe(c));
+
+/* Smooth card lift */
+document.querySelectorAll('.biz-card,.nc,.lc').forEach(c=>{
+  if(!c.classList.contains('lc-vis')){
+    c.addEventListener('mouseenter',()=>{if(!c.classList.contains('biz-card'))return});
+  }
+});
+</script>
+</body>
+</html>
